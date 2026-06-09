@@ -1,0 +1,50 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+android {
+    
+    namespace "com.example.chat_app"
+
+    
+    compileSdk 35
+    ndkVersion "29.0.14206865"
+
+    defaultConfig {
+        applicationId "com.example.chat_app"
+        minSdkVersion flutter.minSdkVersion
+        targetSdk 35
+
+        // Flutter يضبطها تلقائيًا لكن نخليها ثابتة لتفادي مشاكل قديمة
+        versionCode 1
+        versionName "1.0"
+
+        multiDexEnabled true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source "../.."
+}
+
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:33.4.0")
+}

@@ -1,0 +1,18 @@
+// اترك هذا القسم فارغاً من المستودعات لأننا نقلناها إلى settings.gradle
+allprojects {
+    // لا تضع repositories { ... } هنا لتجنب التعارض مع settings.gradle
+}
+
+rootProject.buildDir = "../build"
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
